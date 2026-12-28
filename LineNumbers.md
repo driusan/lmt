@@ -91,8 +91,8 @@ var fname File
 var block CodeBlock
 ```
 
-When processing our files we need to increment the file line counter for every
-line read.
+Count each line once and normalize CRLF to LF as we read it. This lets the
+block parser recognize closing fences and blank lines with either line ending.
 
 ```go "process file implementation"
 <<<process file implementation variables>>>
@@ -103,7 +103,7 @@ for {
 	case io.EOF:
 		return nil
 	case nil:
-		// Nothing special
+		line.text = strings.Replace(line.text, "\r\n", "\n", 1)
 	default:
 		return err
 	}

@@ -67,7 +67,7 @@ func ProcessFile(r io.Reader, inputfilename string) error {
 		case io.EOF:
 			return nil
 		case nil:
-			// Nothing special
+			line.text = strings.Replace(line.text, "\r\n", "\n", 1)
 		default:
 			return err
 		}
